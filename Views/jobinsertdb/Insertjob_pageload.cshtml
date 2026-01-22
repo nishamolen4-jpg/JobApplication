@@ -1,0 +1,67 @@
+﻿@model JobApplicationProject.Models.JOBINSERTCLS
+@{
+    ViewBag.Title = "Insertjob_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Job details</h2>
+@using (Html.BeginForm("Insertjob_click", "jobinsertdb", FormMethod.Post,
+       new { enctype = "multipart/form-data" }))
+{
+    <div>
+        <label> JOB TITLE:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jname)
+        @Html.ValidationMessageFor(m => m.Jname)
+    </div>
+    <div>
+        <label>EXPERIENCE:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jexp)
+        @Html.ValidationMessageFor(m => m.Jexp)
+    </div>
+    <div>
+        <label>SKILL:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jskill)
+        @Html.ValidationMessageFor(m => m.Jskill)
+    </div>
+    <div>
+        <label>LOCATION:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jloc)
+        @Html.ValidationMessageFor(m => m.Jloc)
+    </div>
+    <div>
+        <label>DESCRIPTION:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jdesc)
+        @Html.ValidationMessageFor(m => m.Jdesc)
+    </div>
+    <div>
+        <label>DATE:</label>
+    </div>
+    <div>
+        @*<input type="date" asp-for="Jdate" class="form-control" />*@
+        @Html.TextBoxFor(m => m.Jdate)
+        @Html.ValidationMessageFor(m => m.Jdate)
+    </div>
+    <div>
+        <label>SALARY:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Jsal)
+        @Html.ValidationMessageFor(m => m.Jsal)
+    </div>
+    <div>
+    <input type="submit" value="Register" />
+    @Html.DisplayFor(m => m.JMSG)
+    </div>
+
+}
+

@@ -1,0 +1,69 @@
+﻿@model JobApplicationProject.sp_jobprofile_Result1
+@{
+    ViewBag.Title = "Application_load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>JOB DETAILS</h2>
+@using (Html.BeginForm("Application_click", "APPLICATION", FormMethod.Post,
+       new { enctype = "multipart/form-data" }))
+{ 
+    <div>
+        <label>JOB TITTLE:</label>
+        <span>@Model.Job_title</span>
+    </div>
+    <div>
+        <label>JOB DESCRIPTION:</label>
+        <span>@Model.description</span>
+    </div>
+    <div>
+        <label>JOB SKILL:</label>
+        <span>@Model.skill</span>
+
+    </div>
+    <div>
+        <label>JOB LOCATION:</label>
+        <span>@Model.location</span>
+    </div>
+    <div>
+        <label>JOB EXPERIENCE:</label>
+        <span>@Model.experience</span>
+    </div>
+    <div>
+        <label>SALARY:</label>
+        <span>@Model.salary</span>
+    </div>
+    <div>
+        <label>END DATE:</label>
+        <span>@Model.Enddate</span>
+    </div>
+    <div> <label>UPLOAD RESUME</label></div>
+    <div>@Html.TextBox("file", "", new { type = "file" })</div>
+    
+        if (ViewBag.isapplied == 1)
+        {
+        <div>
+            <input type="submit" value="Already applied" disabled />
+        </div>
+        }
+        else
+        {
+        <div>
+            <input type="submit" value="Submit your application" />
+        </div>
+            }
+        
+
+
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+                    window.onload = function () {
+                        alert("@ViewBag.Message");
+
+                    };
+    </script>
+}
+
+

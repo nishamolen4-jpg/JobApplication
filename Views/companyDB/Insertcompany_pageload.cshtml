@@ -1,0 +1,71 @@
+﻿@model JobApplicationProject.Models.companycls
+@{
+    ViewBag.Title = "Insertcompany_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>COMPANY DETAILS</h2>
+<div>
+@using (Html.BeginForm("Insertcompany_click", "companyDB", FormMethod.Post))
+{
+    <div>
+        <label>Name:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Cname)
+        @Html.ValidationMessageFor(m => m.Cname)
+    </div>
+    <div>
+        <label>Address:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Caddress)
+        @Html.ValidationMessageFor(m => m.Caddress)
+    </div>
+    <div>
+        <label>phone:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Phone)
+        @Html.ValidationMessageFor(m => m.Phone)
+    </div>
+    <div>
+        <label>email:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.Email)
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+    <div>
+        <label>username:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.username)
+        @Html.ValidationMessageFor(m => m.username)
+    </div>
+    <div>
+        <label>password:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.password)
+        @Html.ValidationMessageFor(m => m.password)
+    </div>
+    <div>
+        <label>confirm password:</label>
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.cpassword)
+        @Html.ValidationMessageFor(m => m.cpassword)
+    </div>
+    <div>
+        <input type="submit" value="insert" />
+        @Html.DisplayFor(m => m.commsg)
+    </div>
+
+
+}
+</div>
+
+
+
+

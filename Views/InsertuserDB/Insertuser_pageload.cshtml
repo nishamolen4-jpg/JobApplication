@@ -1,0 +1,112 @@
+﻿@model JobApplicationProject.Models.UserReg
+@{
+    ViewBag.Title = "Insertuser_pagelaod";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>USER DETAILS</h2>
+
+    @using (Html.BeginForm("Insertuser_click","InsertuserDB", FormMethod.Post,
+        new { enctype = "multipart/form-data" })) 
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Ename)
+            @Html.ValidationMessageFor(m => m.Ename)
+        </div>
+        <div>
+            <label>Age:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Eage)
+            @Html.ValidationMessageFor(m => m.Eage)
+        </div>
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Eaddress)
+            @Html.ValidationMessageFor(m => m.Eaddress)
+        </div>
+        
+            <div>
+                <label>Phone:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.Phone)
+                @Html.ValidationMessageFor(m => m.Phone)
+            </div>
+            <div>
+                <label>skill:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.skill)
+                @Html.ValidationMessageFor(m => m.skill)
+            </div>
+            <div>
+                <label>Work Status:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.workstatus)
+                @Html.ValidationMessageFor(m => m.workstatus)
+            </div>
+            <div>
+                <label>Experience:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.Experience)
+                @Html.ValidationMessageFor(m => m.Experience)
+            </div>
+            <div>
+                <label>Qualification:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.qualification)
+                @Html.ValidationMessageFor(m => m.qualification)
+            </div>
+            <div>
+                <label>Photo:</label>
+            </div>
+            <div>
+                @Html.TextBox("file", "", new { type = "file" })
+
+            </div>
+            <div>
+                <label>Email:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.email)
+                @Html.ValidationMessageFor(m => m.email)
+            </div>
+
+
+            <div>
+                <label>Username:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.username)
+                @Html.ValidationMessageFor(m => m.username)
+            </div>
+            <div>
+                <label>password:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.password)
+                @Html.ValidationMessageFor(m => m.password)
+            </div>
+            <div>
+                <label>confirm password:</label>
+            </div>
+            <div>
+                @Html.TextBoxFor(m => m.cpassword)
+                @Html.ValidationMessageFor(m => m.cpassword)
+            </div>
+            <div>
+                <input type="submit" value="Register" />
+                @Html.DisplayFor(m => m.usermsg)
+            </div>
+        }
+      
+
